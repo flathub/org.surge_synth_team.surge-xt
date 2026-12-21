@@ -14,7 +14,7 @@
     ],
     "build-options": {
         "env": {
-            "SURGE_VERSION": "1.3.4",
+            "SURGE_VERSION": "1.4.0",
             "PLUGINS_DIR": "/app/extensions/Plugins/Surge-XT",
             "PLUGINS_ID": "org.freedesktop.LinuxAudio.Plugins.Surge-XT"
         }
@@ -45,12 +45,11 @@
                             "-DLINUX_ON_ARM=True"
                         ]
                     }
-                },
-                "cflags": "-Wno-error=discarded-qualifiers",
-                "cxxflags": "-Wno-error=discarded-qualifiers"
+                }
             },
+            "builddir": true,
             "config-opts": [
-                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+                "-DSURGE_VERSION=1.4.0",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
             ],
             "no-make-install": true,
@@ -62,20 +61,19 @@
                 "install -Dm755 src/surge-xt/surge-xt_artefacts/RelWithDebInfo/Standalone/Surge\\ XT ${FLATPAK_DEST}/bin/Surge-XT",
                 "install -Dm755 src/surge-fx/surge-fx_artefacts/RelWithDebInfo/Standalone/Surge\\ XT\\ Effects ${FLATPAK_DEST}/bin/Surge-XT-Effects",
                 "install -d ${FLATPAK_DEST}/share/surge-xt",
-                "cp -a resources/data/* ${FLATPAK_DEST}/share/surge-xt",
-                "install -Dm644 org.surge_synth_team.surge-xt.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop",
-                "install -Dm644 org.surge_synth_team.surge-xt.effects.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.effects.desktop",
-                "install -Dm644 scripts/installer_linux/assets/icons/scalable/apps/surge-xt.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg",
-                "install -Dm644 scripts/installer_linux/assets/icons/scalable/apps/surge-xt-fx.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.effects.svg",
-                "install -Dm644 -t ${FLATPAK_DEST}/share/metainfo ${FLATPAK_ID}.metainfo.xml",
-                "install -Dm644 -t ${FLATPAK_DEST}/share/licenses/surge-xt LICENSE"
+                "cp -a ../resources/data/* ${FLATPAK_DEST}/share/surge-xt",
+                "install -Dm644 ../org.surge_synth_team.surge-xt.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop",
+                "install -Dm644 ../org.surge_synth_team.surge-xt.effects.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.effects.desktop",
+                "install -Dm644 ../scripts/installer_linux/assets/icons/scalable/apps/surge-xt.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg",
+                "install -Dm644 ../scripts/installer_linux/assets/icons/scalable/apps/surge-xt-fx.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.effects.svg",
+                "install -Dm644 -t ${FLATPAK_DEST}/share/metainfo ../${FLATPAK_ID}.metainfo.xml"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/surge-synthesizer/releases-xt/releases/download/1.3.4/surge-src-1.3.4.tar.gz",
-                    "strip-components": 2,
-                    "sha256": "d4b8f595a0595205ddd63eacadd23a0be33df46affc83afe9eafff7018990d55"
+                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.0/surge-source-93d4e2b.tar.gz",
+                    "strip-components": 0,
+                    "sha256": "7b9d81b51f2e081ffc81f7b11071e14d599bf7e5236b494f62a559c80a06ca45"
                 },
                 {
                     "type": "patch",
@@ -114,12 +112,11 @@
                             "-DLINUX_ON_ARM=True"
                         ]
                     }
-                },
-                "cflags": "-Wno-error=discarded-qualifiers",
-                "cxxflags": "-Wno-error=discarded-qualifiers"
+                }
             },
+            "builddir": true,
             "config-opts": [
-                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+                "-DSURGE_VERSION=1.4.0",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                 "-DSURGE_SKIP_STANDALONE=YES",
                 "-DSURGE_BUILD_LV2=YES"
@@ -139,21 +136,20 @@
                 "cp -R src/surge-fx/surge-fx_artefacts/RelWithDebInfo/CLAP/*.clap ${PLUGINS_DIR}/clap/",
                 "cp -R src/surge-xt/surge-xt_artefacts/RelWithDebInfo/CLAP/*.clap ${PLUGINS_DIR}/clap/",
                 "install -d ${PLUGINS_DIR}/share/surge-xt",
-                "cp -a resources/data/* ${PLUGINS_DIR}/share/surge-xt",
+                "cp -a ../resources/data/* ${PLUGINS_DIR}/share/surge-xt",
 
-                "install -Dm644 resources/assets/Logo/SVG/surge_icon.svg ${PLUGINS_DIR}/share/icons/hicolor/scalable/apps/${PLUGINS_ID}.svg",
-                "install -Dm644 -t ${PLUGINS_DIR}/share/metainfo ${PLUGINS_ID}.metainfo.xml",
+                "install -Dm644 ../resources/assets/Logo/SVG/surge_icon.svg ${PLUGINS_DIR}/share/icons/hicolor/scalable/apps/${PLUGINS_ID}.svg",
+                "install -Dm644 -t ${PLUGINS_DIR}/share/metainfo ../${PLUGINS_ID}.metainfo.xml",
                 "appstreamcli compose --components=${PLUGINS_ID} --prefix=/ --origin=${PLUGINS_ID} --result-root=${PLUGINS_DIR} --data-dir=${PLUGINS_DIR}/share/app-info/xmls ${PLUGINS_DIR}",
-                "install -Dm644 org.surge_synth_team.surge-xt.desktop ${PLUGINS_DIR}/share/applications/${PLUGINS_ID}.desktop",
-                "desktop-file-edit --set-icon=${PLUGINS_ID} ${PLUGINS_DIR}/share/applications/${PLUGINS_ID}.desktop",
-                "install -Dm644 -t ${PLUGINS_DIR}/share/licenses/surge-xt LICENSE"
+                "install -Dm644 ../org.surge_synth_team.surge-xt.desktop ${PLUGINS_DIR}/share/applications/${PLUGINS_ID}.desktop",
+                "desktop-file-edit --set-icon=${PLUGINS_ID} ${PLUGINS_DIR}/share/applications/${PLUGINS_ID}.desktop"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/surge-synthesizer/releases-xt/releases/download/1.3.4/surge-src-1.3.4.tar.gz",
-                    "strip-components": 2,
-                    "sha256": "d4b8f595a0595205ddd63eacadd23a0be33df46affc83afe9eafff7018990d55"
+                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.0/surge-source-93d4e2b.tar.gz",
+                    "strip-components": 0,
+                    "sha256": "7b9d81b51f2e081ffc81f7b11071e14d599bf7e5236b494f62a559c80a06ca45"
                 },
                 {
                     "type": "patch",
