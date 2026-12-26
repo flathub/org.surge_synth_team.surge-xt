@@ -14,7 +14,6 @@
     ],
     "build-options": {
         "env": {
-            "SURGE_VERSION": "1.4.0",
             "PLUGINS_DIR": "/app/extensions/Plugins/Surge-XT",
             "PLUGINS_ID": "org.freedesktop.LinuxAudio.Plugins.Surge-XT"
         }
@@ -49,7 +48,7 @@
             },
             "builddir": true,
             "config-opts": [
-                "-DSURGE_VERSION=1.4.0",
+                "-DSURGE_VERSION=1.4.1",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
             ],
             "no-make-install": true,
@@ -71,9 +70,9 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.0/surge-source-93d4e2b.tar.gz",
+                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-source-0e34802.tar.gz",
                     "strip-components": 0,
-                    "sha256": "7b9d81b51f2e081ffc81f7b11071e14d599bf7e5236b494f62a559c80a06ca45"
+                    "sha256": "e263c47a158124b024c1fe4dc5cf0ff0a85c311c11ac70c233978fe044eca534"
                 },
                 {
                     "type": "patch",
@@ -116,7 +115,7 @@
             },
             "builddir": true,
             "config-opts": [
-                "-DSURGE_VERSION=1.4.0",
+                "-DSURGE_VERSION=1.4.1",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                 "-DSURGE_SKIP_STANDALONE=YES",
                 "-DSURGE_BUILD_LV2=YES"
@@ -140,16 +139,14 @@
 
                 "install -Dm644 ../resources/assets/Logo/SVG/surge_icon.svg ${PLUGINS_DIR}/share/icons/hicolor/scalable/apps/${PLUGINS_ID}.svg",
                 "install -Dm644 -t ${PLUGINS_DIR}/share/metainfo ../${PLUGINS_ID}.metainfo.xml",
-                "appstreamcli compose --components=${PLUGINS_ID} --prefix=/ --origin=${PLUGINS_ID} --result-root=${PLUGINS_DIR} --data-dir=${PLUGINS_DIR}/share/app-info/xmls ${PLUGINS_DIR}",
-                "install -Dm644 ../org.surge_synth_team.surge-xt.desktop ${PLUGINS_DIR}/share/applications/${PLUGINS_ID}.desktop",
-                "desktop-file-edit --set-icon=${PLUGINS_ID} ${PLUGINS_DIR}/share/applications/${PLUGINS_ID}.desktop"
+                "appstreamcli compose --components=${PLUGINS_ID} --prefix=/ --origin=${PLUGINS_ID} --result-root=${PLUGINS_DIR} --data-dir=${PLUGINS_DIR}/share/app-info/xmls ${PLUGINS_DIR}"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.0/surge-source-93d4e2b.tar.gz",
+                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-source-0e34802.tar.gz",
                     "strip-components": 0,
-                    "sha256": "7b9d81b51f2e081ffc81f7b11071e14d599bf7e5236b494f62a559c80a06ca45"
+                    "sha256": "e263c47a158124b024c1fe4dc5cf0ff0a85c311c11ac70c233978fe044eca534"
                 },
                 {
                     "type": "patch",
@@ -162,10 +159,6 @@
                         "-d",
                         "libs/sst/sst-plugininfra"
                     ]
-                },
-                {
-                    "type": "file",
-                    "path": "org.surge_synth_team.surge-xt.desktop"
                 },
                 {
                     "type": "file",
