@@ -87,18 +87,6 @@
                     "sha256": "e263c47a158124b024c1fe4dc5cf0ff0a85c311c11ac70c233978fe044eca534"
                 },
                 {
-                    "type": "patch",
-                    "path": "patches/surge-build.patch"
-                },
-                {
-                    "type": "patch",
-                    "path": "patches/surge-sst-build.patch",
-                    "options": [
-                        "-d",
-                        "libs/sst/sst-plugininfra"
-                    ]
-                },
-                {
                     "type": "file",
                     "path": "org.surge_synth_team.surge-xt.desktop"
                 },
