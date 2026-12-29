@@ -48,7 +48,7 @@
             },
             "builddir": true,
             "config-opts": [
-                "-DSURGE_VERSION=1.4.1",
+                "-DSURGE_VERSION=1.4.2",
                 "-DCMAKE_INSTALL_PREFIX=/app/extensions/Plugins/Surge-XT",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                 "-DBUILD_TESTING=OFF",
@@ -82,9 +82,9 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.1/surge-source-0e34802.tar.gz",
+                    "url": "https://github.com/surge-synthesizer/surge/releases/download/v1.4.2/surge-source-3e06b21.tar.gz",
                     "strip-components": 0,
-                    "sha256": "e263c47a158124b024c1fe4dc5cf0ff0a85c311c11ac70c233978fe044eca534"
+                    "sha256": "fa919c5845b658a297b3b212fe13c0ebc3ad989f40029343a2f75fdbacf09d59"
                 },
                 {
                     "type": "file",
